@@ -1,0 +1,141 @@
+/* Sehat Bersama — Claymorphism. Lapisan tampilan saja, tanpa dependensi.
+   Aturan cetak dan fungsi aplikasi tetap memakai stylesheet asli. */
+@media screen {
+  :root {
+    --bg: #edf3fb; --bg-deep: #e2ebf8; --surface: #fdfdff; --surface-soft: #f2f6fd;
+    --ink: #213653; --ink-soft: #384e6b; --ink-muted: #506580; --muted: #586d89;
+    --line: #dce5f2; --line-strong: #bacbe1;
+    --teal-700: #2458a0; --teal-600: #326bc0; --teal-500: #4a85d9;
+    --clay: 0 10px 22px -12px #58749b66, inset 3px 3px 7px #ffffffd9, inset -4px -5px 9px #d4e0f066;
+    --clay-strong: 0 18px 40px -15px #718db666, inset 5px 5px 12px #fff, inset -7px -7px 16px #d5e2f2a6;
+    --clay-blue: 0 9px 18px -8px #2259a58c, inset 2px 3px 5px #ffffff40, inset -3px -5px 8px #163d8580;
+    --clay-input: inset 2px 3px 6px #bbcee43d, 0 2px 3px #fff;
+    --shadow-sm: var(--clay); --shadow-md: var(--clay-strong);
+    --radius-lg: 24px; --radius-xl: 30px; --sidebar-w: 256px;
+  }
+  body { background: #edf3fb; }
+  /* Satu kolom pada seluruh halaman autentikasi. */
+  .auth-view { background: radial-gradient(ellipse at 10% 12%, #d7e7ff 0%, transparent 46%), radial-gradient(ellipse at 93% 85%, #e1e0fa 0%, transparent 44%), #edf3fb; }
+  .auth-shell { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; min-height: 100vh; max-width: 100%; padding: 28px 18px; position: relative; isolation: isolate; }
+  .auth-shell::before, .auth-shell::after { content: ''; position: fixed; z-index: -1; pointer-events: none; border-radius: 38%; transform: rotate(-18deg); }
+  .auth-shell::before { width: clamp(80px, 16vw, 210px); height: clamp(80px, 16vw, 210px); top: 12%; left: 7%; background: #c9ddfa; box-shadow: 10px 18px 40px #9bb8dc44, inset 8px 8px 20px #ecf5ffb0, inset -10px -12px 25px #9fbfe766; }
+  .auth-shell::after { width: clamp(80px, 13vw, 165px); height: clamp(80px, 13vw, 165px); bottom: 11%; right: 8%; background: #dddff9; box-shadow: 10px 18px 40px #9b9ed344, inset 8px 8px 20px #ffffffa0, inset -10px -12px 25px #b6b7e866; }
+  .auth-panel { display: flex; width: 100%; min-height: 0; padding: 0; justify-content: center; background: transparent; }
+  .auth-card { width: 100%; max-width: 480px; padding: clamp(24px, 3.5vw, 36px); background: #fdfdff; border: 1px solid #fff; border-radius: 32px; box-shadow: var(--clay-strong); }
+  .auth-mobile-brand { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; margin: 0 0 22px; }
+  .auth-mobile-brand .brand-mark { width: 58px; height: 58px; margin-bottom: 7px; border-radius: 20px; background: linear-gradient(145deg,#659be7,#3978cb); color: white; box-shadow: var(--clay-blue); }
+  .auth-mobile-brand .brand-mark svg { width: 38px; height: 38px; }
+  .auth-mobile-brand strong { font-size: 1.2rem; color: #254c87; letter-spacing: -.035em; }
+  .auth-mobile-brand small { font-size: .75rem; color: var(--muted); }
+  .auth-eyebrow { display: block; text-align: center; font-size: .65rem; color: #4268a1; }
+  .auth-card h2 { text-align: center; font-size: clamp(1.45rem, 3vw, 1.85rem); margin-top: 5px; }
+  .auth-card > p { text-align: center; font-size: .82rem; margin-top: 7px; }
+  .auth-form { gap: 13px; margin-top: 21px; }
+  .auth-field label { font-size: .81rem; }
+  .input:not([type=checkbox]):not([type=radio]), .search-input { background: #eef3fb; border: 1px solid #d9e5f4; border-radius: 13px; box-shadow: var(--clay-input); color: var(--ink); }
+  .input::placeholder { color: #687d98; }
+  .auth-form .input { min-height: 46px; }
+  .btn { border-radius: 13px; }
+  .btn-primary { background: linear-gradient(145deg,#3e7cd3,#285cac); border: 1px solid #3c70bd; color: #fff; box-shadow: var(--clay-blue); }
+  .btn-primary:hover { background: #2456a0; }
+  .btn-secondary, .btn-soft { border-radius: 13px; box-shadow: var(--clay); }
+  .btn:disabled, .btn.is-disabled { box-shadow: none; }
+  .auth-submit { min-height: 48px; border-radius: 16px; }
+  .auth-demo { margin-top: 17px; background: #eaf1fc; border: 1px solid #fff; border-radius: 19px; box-shadow: var(--clay); padding: 12px 14px; }
+  .auth-demo-grid { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .demo-account { background: #f9fbff; border: 1px solid #fff; border-radius: 12px; box-shadow: var(--clay); padding: 10px; }
+  .demo-account code { overflow-wrap: anywhere; text-align: right; }
+  .auth-signup-link { margin-top: 13px; }
+  .auth-footer { margin-top: 17px; font-size: .68rem; }
+  .auth-copyright { margin-top: 12px; font-size: .63rem; }
+  /* Navigasi mengambang berwarna terang, kelompok fitur tetap utuh. */
+  .sidebar { inset: 12px auto 12px 12px; width: calc(var(--sidebar-w) - 12px); border-radius: 26px; background: #f9fbff; color: var(--ink); border: 1px solid #fff; box-shadow: var(--clay-strong); }
+  .sidebar::after { display: none; }
+  .sidebar-brand { padding: 20px 15px 9px; }
+  .sidebar .brand-mark { background: linear-gradient(145deg,#659be7,#3978cb); color: #fff; box-shadow: var(--clay-blue); }
+  .brand-link, .brand-link:hover, .brand-copy strong, .sidebar-clinic strong, .sidebar-help strong { color: var(--ink); }
+  .brand-copy strong { font-size: .89rem; }
+  .brand-copy small, .sidebar-clinic small, .sidebar-version { color: var(--muted); }
+  .sidebar-clinic { margin: 9px 12px; background: #e6effc; border: 1px solid #fff; box-shadow: var(--clay); border-radius: 17px; }
+  .sidebar-clinic .clinic-kicker, .sidebar-clinic small svg { color: #3e69a7; }
+  .sidebar-nav { padding: 4px 10px 12px; }
+  .nav-group-label { margin: 14px 9px 8px; color: #647996; font-size: .63rem; }
+  .nav-link { margin-bottom: 5px; padding: 10px; min-height: 43px; color: #3d5270; border-radius: 13px; font-size: .8rem; gap: 9px; }
+  .nav-link > svg { width: 19px; height: 19px; color: #4b72ab; opacity: 1; }
+  .nav-link:hover { background: #eaf1fc; color: #234d8d; }
+  .nav-link.is-active { background: linear-gradient(145deg,#467fd0,#2b60b0); color: #fff; box-shadow: var(--clay-blue); }
+  .nav-link.is-active svg { color: #fff; }
+  .nav-link.is-active::before { display: none; }
+  .nav-link .nav-count { background: #e1edff; color: #244f91; }
+  .sidebar-help { background: #edf3fc; border: 1px solid #fff; border-radius: 16px; box-shadow: var(--clay); }
+  .sidebar-help-icon { background: #d9e7ff; color: #315fa2; }
+  .sidebar-help a { color: #2c5ca4; }
+  .sidebar-close, .sidebar-close:hover { color: #31578f; }
+  .topbar { margin: 12px 18px 0; top: 8px; height: 68px; padding: 0 20px; border: 1px solid #fff; border-radius: 20px; background: #f9fbfff5; box-shadow: var(--clay); }
+  .main-content { padding: 22px 22px 36px; }
+  .app-footer { padding-inline: 22px; }
+  .card, .stat-card, .portal-stat, .portal-panel, .queue-board-card, .access-role-card, .profile-card, .settings-card, .modal, .filter-bar { background: #fdfdff; border: 1px solid #fff; border-radius: 23px; box-shadow: var(--clay); min-width: 0; }
+  .section-icon, .stat-icon, .task-icon, .portal-stat-icon { box-shadow: inset 2px 2px 4px #ffffff9e, inset -3px -3px 6px #627fa529, 0 3px 6px #6483a522; border-radius: 13px; }
+  .dashboard-hero, .portal-hero { border-radius: 28px; background: radial-gradient(ellipse at 90% 0%, #83adee 0%, transparent 52%), linear-gradient(135deg,#2a5ca7,#376fc0); box-shadow: var(--clay-blue); padding: 27px 30px; }
+  .hero-content > p, .hero-eyebrow { color: #f0f5ff; }
+  .hero-content h1 span { color: #e0edff; }
+  .hero-actions .btn-primary { background: #eff5ff; color: #234d8d; border-color: #fff; box-shadow: inset -3px -3px 5px #c5d8f1, inset 2px 2px 4px #fff, 0 4px 8px #214e9b55; }
+  .hero-date-card { border-radius: 18px; }
+  .portal-hero-actions .btn-primary { background: #f0f5ff; color: #234d8d; }
+  /* Kartu menu diturunkan dari navigasi asli; tidak ada perubahan izin. */
+  .service-launcher { margin: 25px 0 24px; }
+  .service-launcher-head { margin-bottom: 13px; }
+  .service-launcher-head .eyebrow { margin-bottom: 2px; }
+  .service-launcher-head h2 { font-size: 1.2rem; letter-spacing: -.025em; }
+  .service-launcher-head p { color: var(--muted); font-size: .79rem; margin-top: 3px; }
+  .service-launcher-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 155px),1fr)); gap: 13px; }
+  .service-tile { position: relative; min-height: 119px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 15px; background: #f9fbff; color: #263e60; border: 1px solid #fff; border-radius: 22px; box-shadow: var(--clay); transition: transform .16s, box-shadow .16s; }
+  .service-tile:hover { transform: translateY(-3px); color: #244f91; box-shadow: var(--clay-strong); }
+  .service-tile-icon { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 15px; background: #dceaff; color: #315fa2; box-shadow: 0 4px 8px #7798c344, inset 3px 3px 5px #ffffffa6, inset -4px -4px 7px #91b1db66; }
+  .service-tile-icon svg { width: 23px; height: 23px; }
+  .service-tile:nth-child(4n+2) .service-tile-icon { background: #dceee9; color: #236b5b; }
+  .service-tile:nth-child(4n+3) .service-tile-icon { background: #e8e3fc; color: #66509f; }
+  .service-tile:nth-child(4n+4) .service-tile-icon { background: #f9e8d4; color: #8c572a; }
+  .service-tile-label { font-size: .83rem; line-height: 1.35; font-weight: 700; padding-right: 10px; }
+  .service-tile-arrow { position: absolute; top: 20px; right: 14px; color: #7189ac; }
+  .service-tile-arrow svg { width: 15px; height: 15px; }
+  .service-tile .nav-count { position: absolute; top: 16px; right: 36px; background: #e1edff; color: #2458a0; padding: 2px 7px; border-radius: 12px; font-size: .67rem; font-weight: 700; }
+  .stats-grid { gap: 16px; grid-template-columns: repeat(auto-fit,minmax(min(100%, 180px),1fr)); }
+  .stats-grid-compact { grid-template-columns: repeat(auto-fit,minmax(min(100%, 150px),1fr)); }
+  .stat-card { min-height: 132px; }
+  .stat-card:hover { box-shadow: var(--clay-strong); }
+  .dashboard-main-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 18px; margin-bottom: 18px; }
+  .dashboard-lower-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+  .dashboard-lower-grid > .card:last-child { grid-column: 1 / -1; }
+  .table-wrap, .portal-table-wrap { border-radius: 15px; overflow-x: auto; max-width: 100%; }
+  .page-header { margin-bottom: 20px; }
+  .page-header h1 { font-size: clamp(1.4rem,2.3vw,1.9rem); }
+  .dropdown-panel { border-radius: 18px; box-shadow: var(--clay-strong); }
+  :focus-visible { outline: 2px solid #2966bb; outline-offset: 3px; }
+  @media (max-width: 1180px) {
+    .sidebar { width: 250px; transform: translateX(calc(-100% - 16px)); }
+    body.sidebar-open .sidebar { transform: translateX(0); }
+  }
+  @media (max-width: 1020px) { .dashboard-main-grid { grid-template-columns: minmax(0,1fr); } }
+  @media (max-width: 700px) {
+    .topbar { margin: 8px 9px 0; padding: 0 10px; height: 60px; top: 5px; gap: 5px; border-radius: 17px; }
+    .main-content { padding: 17px 13px 26px; }
+    .dashboard-hero, .portal-hero { padding: 21px 18px; border-radius: 23px; }
+    .dashboard-lower-grid { grid-template-columns: minmax(0,1fr); }
+    .service-launcher-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+    .service-tile { min-height: 114px; padding: 12px; border-radius: 18px; }
+    .service-tile-label { padding: 0; }
+    .card:not(.form-card):not(.service-card):not(.rx-card):not(.payment-card):not(.profile-card):not(.settings-card):not(.access-role-card):not(.quick-action-card) { padding: 16px; }
+    .stats-grid { gap: 11px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .stat-card { padding: 13px; }
+    .stat-value { font-size: clamp(1.12rem, 5vw, 1.55rem); overflow-wrap: anywhere; }
+    .section-header { flex-wrap: wrap; }
+    .auth-shell { padding: 18px 12px; }
+    .auth-shell::before, .auth-shell::after { display: none; }
+    .auth-card { padding: 24px 19px; border-radius: 26px; }
+    .auth-row { gap: 7px; }
+    .auth-link, .auth-check { font-size: .74rem; }
+  }
+  @media (max-width: 350px) { .stats-grid, .service-launcher-grid { grid-template-columns: minmax(0,1fr); } .auth-card { padding-inline: 15px; } }
+  @media (prefers-reduced-motion: reduce) { .service-tile { transition: none; } .service-tile:hover { transform: none; } }
+}

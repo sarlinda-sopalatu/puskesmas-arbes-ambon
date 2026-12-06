@@ -1,0 +1,111 @@
+/* Puskesmas Arbes Ambon — Rose Care. UI-only finishing layer. */
+@media screen {
+  :root {
+    --bg:#f8f3f6; --surface:#fff; --surface-soft:#fff9fc;
+    --ink:#392b36; --ink-soft:#51404d; --muted:#756371; --ink-muted:#756371;
+    --line:#ebdfe6; --line-strong:#ddc9d6; --sidebar-w:250px; --topbar-h:72px;
+    --shadow-xs:0 2px 4px #50213c05; --shadow-sm:0 5px 20px #50213c09;
+    --shadow-md:0 12px 32px #50213c10; --radius-lg:16px;
+  }
+  body { background:var(--bg); }
+  /* Centered single-column access screen, with integrated clinic identity. */
+  .auth-view {background:radial-gradient(ellipse at 18% 15%,#f5c5dc,transparent 48%),radial-gradient(ellipse at 88% 95%,#ebd3e5,transparent 48%),#fbf3f7;}
+  .auth-shell {padding:30px 16px;align-items:center;max-width:none;}
+  .auth-panel {min-height:0;}
+  .auth-card {max-width:520px;border:1px solid #ecd8e4;border-radius:25px;padding:30px 38px;box-shadow:0 20px 65px #6c31541c;}
+  .auth-mobile-brand {display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;padding:6px 0 23px;margin-bottom:22px;border-bottom:1px solid var(--line);}
+  .auth-mobile-brand .brand-mark {width:60px;height:60px;border-radius:19px;margin:0 0 5px;background:linear-gradient(145deg,#bd4880,#943364);color:#fff;box-shadow:0 7px 16px #9f386337;}
+  .auth-mobile-brand strong {align-self:center;font-size:1.33rem;letter-spacing:-.035em;color:#542d43;}
+  .auth-mobile-brand small {align-self:center;font-size:.76rem;}
+  .auth-card h2 {font-size:1.65rem;letter-spacing:-.035em;}
+  .auth-form {gap:16px;margin-top:22px;}
+  .auth-form .input {min-height:49px;background:#fffbfd;border-color:#e1cfda;}
+  .auth-submit {min-height:49px;border-radius:12px;background:linear-gradient(100deg,#9d3467,#c34a82);}
+  .auth-demo {background:#faf3f7;border-radius:12px;}
+  .auth-demo-summary small {font-size:.73rem;}
+  .auth-signup-link {margin-top:18px;text-align:center;}
+  .auth-footer {font-size:.68rem;}
+  /* Light navigation, clear active indicator and calm, readable contrast. */
+  .sidebar {background:#fff;color:var(--ink);border-right:1px solid var(--line);box-shadow:4px 0 18px #47203b05;}
+  .sidebar-brand {padding:25px 16px 20px;}
+  .sidebar .brand-mark {background:linear-gradient(145deg,#ba467c,#92305e);color:#fff;border-radius:14px;width:43px;height:43px;}
+  .brand-link,.brand-link:hover,.brand-copy strong {color:#542d43;}
+  .brand-copy strong {font-size:.99rem;line-height:1.25;}
+  .brand-copy small {font-size:.59rem;color:#826779;letter-spacing:.045em;}
+  .sidebar-clinic {background:#fcf2f7;border:1px solid #f0dfeb;margin:0 13px 12px;padding:12px;}
+  .sidebar-clinic .clinic-kicker,.sidebar-clinic small svg {color:#a33d72;}
+  .sidebar-clinic strong {color:#542d43;}
+  .sidebar-clinic small,.sidebar-version {color:#806879;}
+  .nav-group-label {color:#8b7081;margin-top:17px;}
+  .nav-link {color:#5b4956;min-height:41px;font-size:.82rem;border-radius:10px;}
+  .nav-link>svg {color:#a65c82;}
+  .nav-link:hover {color:#8c2d5d;background:#fcf0f6;}
+  .nav-link.is-active {background:#f9e0ee;color:#8c2d5d;font-weight:750;box-shadow:inset 3px 0 #ad396d;}
+  .nav-link.is-active svg {color:#a1356b;}
+  .sidebar-help {background:#faf3f7;border:1px solid #efdee8;}
+  .sidebar-help strong {color:#5e3a50;}
+  .sidebar-help a,.sidebar-help-icon {color:#9b366a;}
+  .sidebar-help-icon {background:#f5dfec;}
+  .sidebar-close {color:#8c2d5d;}.sidebar-close:hover {color:#8c2d5d;background:#f8e3ee;}
+  .topbar {background:#ffffffef;border-bottom:1px solid var(--line);padding-inline:28px;}
+  .main-content {padding:26px 30px 40px;max-width:1540px;}
+  .topbar-title {font-size:1.08rem;}.topbar-eyebrow {color:#8c647d;}
+  /* Dashboard: greeting, key metrics, accessible shortcuts, then charts. */
+  .dashboard-hero,.portal-hero {background:radial-gradient(ellipse at 100% 0%,#d378a7,transparent 64%),linear-gradient(115deg,#87335f,#b6477f);border-radius:19px;padding:27px 29px;margin-bottom:20px;}
+  .hero-content h1 {font-size:clamp(1.45rem,2.4vw,2.15rem);line-height:1.2;}
+  .hero-actions {margin-top:16px;}
+  .hero-date-card {border-radius:15px;}
+  .stats-grid,.stats-grid-compact {gap:14px;margin-bottom:20px;}
+  .stat-card {border:1px solid var(--line);border-top:0;padding:17px;min-height:126px;box-shadow:var(--shadow-xs);}
+  .stat-card-top {margin-bottom:9px;}.stat-icon {width:37px;height:37px;}
+  .stat-label {font-weight:650;}
+  .service-launcher {margin:0 0 20px;padding:20px 22px;border-radius:16px;}
+  .service-launcher-head {margin-bottom:16px;}
+  .service-launcher-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:12px;}
+  .service-tile {display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;min-height:103px;padding:13px 16px 13px 13px;background:#fff9fc;border-radius:13px;}
+  .service-tile:hover {background:#fce6f2;transform:translateY(-1px);}
+  .service-tile-icon {width:35px;height:35px;border-radius:10px;background:#f7e1ed;}
+  .service-tile-label {font-size:.81rem;line-height:1.35;}
+  .service-tile-arrow {top:18px;right:12px;transform:none;}
+  .service-tile .nav-count {position:absolute;right:10px;bottom:8px;}
+  .dashboard-main-grid {grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;margin-bottom:18px;}
+  .dashboard-lower-grid {gap:18px;}
+  /* Each module has a clear title area, filters, and consistent form rhythm. */
+  .page-header,.portal-head {border-left:1px solid var(--line);border-radius:16px;padding:21px 23px;margin-bottom:20px;box-shadow:var(--shadow-xs);}
+  .page-header h1 {font-size:clamp(1.35rem,2.3vw,1.8rem);letter-spacing:-.035em;}
+  .card,.portal-panel,.queue-board-card,.access-role-card,.profile-card,.settings-card,.modal {border-radius:16px;box-shadow:var(--shadow-xs);}
+  .section-header {padding-bottom:12px;}
+  .section-header h2 {font-size:1.03rem;}
+  .directory-toolbar,.queue-toolbar,.pharmacy-toolbar,.bill-toolbar,.report-toolbar {border-radius:12px;}
+  .directory-toolbar {background:#faf4f8;}
+  .table-wrap,.portal-table-wrap {border-radius:12px;}
+  .table-wrap thead th,.portal-table-wrap thead th {background:#f7ebf2;}
+  .table-wrap tbody tr:nth-child(even) {background:#fdf9fc;}
+  .form-main,.exam-main,.record-main {gap:18px;}
+  .form-grid-2,.form-grid-3 {gap:15px;}
+  .input:not([type=checkbox]):not([type=radio]),.search-input {border-radius:10px;}
+  .btn {border-radius:10px;}
+  .rx-card-head,.bill-hero-main,.bill-hero-stats {background:#faf0f6;}
+  .report-kpi {border-top:0;box-shadow:var(--shadow-xs);}
+  @media(min-width:1181px) {
+    .form-page-grid {grid-template-columns:minmax(0,1.65fr) minmax(240px,.75fr);gap:18px;}
+    .exam-layout,.record-grid {grid-template-columns:minmax(0,1.65fr) minmax(250px,.8fr);gap:18px;}
+    .form-aside,.exam-aside,.record-aside {display:flex;flex-direction:column;align-items:stretch;gap:14px;}
+    .stock-layout,.bill-detail-grid,.rx-detail-grid {grid-template-columns:minmax(0,1.6fr) minmax(240px,.8fr);gap:18px;}
+    .bill-aside {display:flex;flex-direction:column;}
+    .profile-grid,.settings-grid {grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr);gap:18px;}
+  }
+  @media(max-width:1180px) {.main-content{padding:22px 25px 32px;}}
+  @media(max-width:960px) {.dashboard-main-grid,.dashboard-lower-grid,.report-grid-wide {grid-template-columns:minmax(0,1fr);}.main-content{padding:18px;}}
+  @media(max-width:700px) {
+    .main-content{padding:13px 12px 25px;}.topbar{padding-inline:11px;}
+    .auth-shell{padding:15px 12px;}.auth-card{padding:23px 20px;border-radius:19px;}
+    .auth-mobile-brand strong{font-size:1.15rem;}.auth-mobile-brand{margin-bottom:18px;padding-bottom:17px;}
+    .dashboard-hero,.portal-hero{padding:19px 17px;border-radius:15px;}
+    .stats-grid,.stats-grid-compact{gap:9px;}.stat-card{padding:13px;min-height:112px;}
+    .service-launcher{padding:15px;}.service-launcher-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
+    .service-tile{padding:10px;min-height:94px;}.service-tile-arrow{right:9px;top:16px;}
+    .page-header,.portal-head{padding:15px 13px;}.form-grid-2,.form-grid-3{gap:10px;}
+  }
+  @media(prefers-reduced-motion:reduce){.service-tile:hover{transform:none;}}
+}
